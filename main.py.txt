@@ -1,0 +1,68 @@
+import tkinter as tk
+from tkinter import messagebox, simpledialog
+import random
+import json
+
+# Предопределённые цитаты
+quotes = [
+    {"text": "Будь собой; все остальные уже заняты.", "author": "Оскар Уайлд", "topic": "саморазвитие"},
+    {"text": "Жизнь — это 10% того, что с тобой происходит, и 90% — как ты реагируешь на это.", "author": "Чарльз Свиндолл", "topic": "мотивация"},
+    # Добавьте больше цитат
+]
+
+history = []
+
+# Функция для выбора цитаты
+def generate_quote():
+    quote = random.choice(quotes)
+    display_quote(quote)
+    history.append(quote)
+    update_history()
+
+def display_quote(quote):
+    text = f"\"{quote['text']}\" - {quote['author']} [{quote['topic']}]"
+    quote_display.delete(1.0, tk.END)
+    quote_display.insert(tk.END, text)
+
+def update_history():
+    history_list.delete(0, tk.END)
+    for item in history:
+        display_text = f"\"{item['text']}\" - {item['author']} [{item['topic']}]"
+        history_list.insert(tk.END, display_text)
+
+def save_history():
+    with open('history.json', 'w', encoding='utf-8') as f:
+        json.dump(history, f, ensure_ascii=False, indent=4)
+
+def load_history():
+    global history
+    try:
+        with open('history.json', 'r', encoding='utf-8') as f:
+            history = json.load(f)
+        update_history()
+    except FileNotFoundError:
+        pass
+
+# Основное окно
+root = tk.Tk()
+root.title('Random Quote Generator')
+
+# Элементы интерфейса
+quote_display = tk.Text(root, height=4, width=60)
+quote_display.pack(pady=10)
+
+generate_button = tk.Button(root, text='Сгенерировать цитату', command=generate_quote)
+generate_button.pack()
+
+# История
+history_label = tk.Label(root, text='История:')
+history_label.pack()
+
+history_list = tk.Listbox(root, width=80)
+history_list.pack(pady=5)
+
+# Ждём закрытия
+load_history()
+root.protocol("WM_DELETE_WINDOW", save_history)
+
+root.mainloop()

@@ -1,0 +1,30 @@
+# Файлы среды разработки
+.env
+venv/
+venv3/
+.env/*
+
+# Python cache и байткод
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+
+# Лог-файлы, если есть
+*.log
+
+# Файлы настроек IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Файлы системы
+.DS_Store
+Thumbs.db
+
+# JSON файлы истории (если не хотите коммитить)
+history.json
+
+# Другие файлы или папки по необходимости
